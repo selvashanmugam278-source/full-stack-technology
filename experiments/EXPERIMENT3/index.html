@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Record Explorer</h1>
+        <p>Manage student details and marks</p>
+
+        <div class="form">
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="text" id="roll" placeholder="Roll Number">
+            <input type="number" id="marks" placeholder="Marks (0-100)"
+                   min="0" max="100">
+
+            <button onclick="addStudent()">Add Student</button>
+        </div>
+
+        <h2>Search Student</h2>
+        <input type="text" id="search"
+               placeholder="Search by name or roll number"
+               oninput="displayStudents()">
+
+        <h2>Student Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Marks</th>
+                    <th>Grade</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <div class="statistics">
+            <h2>Statistics</h2>
+            <p id="average">Average Marks: 0</p>
+            <p id="highest">Highest Marks: 0</p>
+            <p id="total">Total Students: 0</p>
+        </div>
+
+        <div class="buttons">
+            <button onclick="exportJSON()">Export JSON</button>
+
+            <label for="importFile" class="import-btn">
+                Import JSON
+            </label>
+            <input type="file" id="importFile"
+                   accept=".json,application/json"
+                   onchange="importJSON(event)">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
